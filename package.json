@@ -1,0 +1,39 @@
+{
+  "name": "local-openkodo-usage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "Show OpenKodo plan usage in a dsh-go native panel.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "OpenKodo 用量", "en": "OpenKodo Usage" },
+    "icon": "chart",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-usage",
+          "label": { "zh": "用量", "en": "Usage" },
+          "icon": "chart",
+          "effect": { "type": "open", "page": "panel:openkodo-usage" }
+        }
+      ],
+      "panels": [
+        {
+          "id": "openkodo-usage",
+          "title": { "zh": "OpenKodo 套餐用量", "en": "OpenKodo Usage" },
+          "icon": "chart",
+          "placement": ["features"]
+        }
+      ]
+    }
+  }
+}
