@@ -1,6 +1,6 @@
 # dsh-go-openkodo-usage
 
-在 dsh-go 原生面板中查看 OpenKodo 套餐用量（月度、5 小时、7 天）和当前推理通道的运行状态。
+在 dsh-go 原生面板中查看 OpenKodo 套餐用量（月度、5 小时、7 天）和推理通道的可用状态。
 
 这是一个 dsh-go 原生插件，不依赖浏览器；API Key 只保存在本机，不会出现在仓库或面板回显中。
 
@@ -8,21 +8,17 @@
 
 - 输入 OpenKodo API Key 后显示套餐用量
 - 显示剩余额度、月度用量、5 小时窗口、7 天窗口
-- 显示账号套餐对应推理通道的可用状态（运行正常 / 性能降级 / 服务中断），附首字延迟与生成速度
-- 支持刷新、断开连接
+- 固定显示 **推理总网关** 和 **你的套餐通道** 两条状态，各带 7 天状态条带
+- 支持刷新、打开状态页、断开连接
 
-## 通道状态
+## 状态条带
 
-状态取自状态页 `https://openkodo.ai/api/public/status`（即 https://openkodo.ai/status 的数据源）。
-面板只显示账号套餐订阅的那一条推理通道：
+数据来自状态页接口 `https://openkodo.ai/api/public/status`（即 https://openkodo.ai/status 的数据源）。
 
-| 套餐 | 显示的通道 |
-|---|---|
-| Lite / Go / Pro | Lite, Go & Pro (`tier_go_pro`) |
-| Max / Ultra | Max & Ultra (`tier_max_ultra`) |
-| 按量付费 | Pay-as-you-go (`tier_payg`) |
-
-控制台（Console）相关状态不显示。状态每分钟随用量一起自动刷新。
+- 每格代表 3 小时，共 56 格，覆盖最近 7 天；每行 8 格（24 小时），从上到下由早到晚。
+- 颜色与状态页一致：正常 `#3dd68c`、性能降级 `#f5a623`、服务中断 `#f25555`。App 会按当前主题校正文字对比度，实际色值可能略有差异。
+- 只显示：推理总网关（`inference_api`）+ 账号订阅的套餐通道（Lite/Go/Pro、Max/Ultra、按量付费之一）。控制台相关状态不显示。
+- 状态与用量一起每分钟自动刷新。
 
 ## 安装
 
